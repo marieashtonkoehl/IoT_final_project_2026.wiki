@@ -9,9 +9,9 @@ We use our **own dashboard** because it fits the station exactly. Plant progress
 
 Docker or direct install: we use the **Docker install** cause everything runs on the Raspberry Pi, the database run in Docker containers. Keeping everything on the Pi means the stations work on their own, without depending on a laptop being on and reachable.
 
-Second protocol: we use **MQTT **because it adds publish/subscribe to HTTP’s request-response model. In this way, the device receives commands without asking, and status reaches the dashboard and web page at once.
+Second protocol: we use **MQTT** because it adds publish/subscribe to HTTP’s request-response model. In this way, the device receives commands without asking, and status reaches the dashboard and web page at once.
 
-Auto-start: we use **systemd **because it runs all the time; it's good for auto-start. We also use **crontab **cause we need something that runs only at some points, randomly, when we decide the specific time
+Auto-start: we use **systemd** because it runs continuously; it's good for auto-start. We also use **crontab** cause we need something that runs only at some points, randomly, when we decide the specific time
 
 Map library: decision for later, only if a map is needed
 
