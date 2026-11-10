@@ -1,0 +1,19 @@
+Link to decise tool (#58 issue)
+
+Web framework for the API: we use FastAPI cause required OpenAPI docs are generated automatically, and it checks incoming JSON automatically. It can run background tasks in the same program and it's Pythons like the others sensors.
+
+Database + dashboard: we use our own dashboard cuase it fits the station exactly. Plant progress, condition level, a map, and “open locker” buttons sit on one page, and Grafana can’t do the control part well. It’s all our own code.
+
+Everything runs in Pi, we don't need another device, we can run it individually
+
+Docker or direct install: we use the Docker install cause everything runs on the Raspberry Pi, the dashboard run in Docker containers. Keeping everything on the Pi means the stations work on their own, without depending on a laptop being on and reachable.
+
+Second protocol: we use MQTT because it adds publish/subscribe next to HTTP’s request-response. In this way, the device receives commands without asking, and status reaches the dashboard and web page at once.
+
+Auto-start: we use systemd cause it runs all the time; it's good for auto stuff. We also use crontab cause we need something that runs only at some points, randomly, when we decide the specific time
+
+Map library: decision for later, only if a map is needed
+
+Alert channel: decision for later
+
+how and if to use Edge AI: decision for later
