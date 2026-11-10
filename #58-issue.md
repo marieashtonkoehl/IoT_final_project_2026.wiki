@@ -2,7 +2,8 @@ Link to decise tool (#58 issue)
 
 Web framework for the API: we use FastAPI cause required OpenAPI docs are generated automatically, and it checks incoming JSON automatically. It can run background tasks in the same program and it's Pythons like the others sensors.
 
-Database + dashboard: we use our own dashboard because it fits the station exactly. Plant progress, condition level, a map, and “open locker” buttons sit on one page, and Grafana can’t do the control part well. It’s all our own code.
+Database + dashboard: for the database we use the **InfluxDB** because we have our data is time series: every press and every reading is “a value at a point in time”. Time queries are built in and it runs on the Pi
+We use our own dashboard because it fits the station exactly. Plant progress, condition level, a map, and “open locker” buttons sit on one page, and Grafana can’t do the control part well. It’s all our own code. 
 
 Everything runs in Pi, we don't need another device, we can run it individually
 
