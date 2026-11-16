@@ -1,3 +1,6 @@
+docs/architecture.md 
+docs/data-model.md
+
 Link to decise tool (#58 issue)
 
 Web framework for the API: we use **FastAPI **cause required OpenAPI docs are generated automatically, and it checks incoming JSON automatically. It can run background tasks in the same program and it's Pythons like the others sensors.
