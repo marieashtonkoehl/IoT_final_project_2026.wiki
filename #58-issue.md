@@ -3,7 +3,7 @@ Link to decise tool (#58 issue)
 Web framework for the API: we use **FastAPI **cause required OpenAPI docs are generated automatically, and it checks incoming JSON automatically. It can run background tasks in the same program and it's Pythons like the others sensors.
 
 Database + dashboard: for the database we use the **InfluxDB** because we have our data is time series: every press and every reading is “a value at a point in time”. Time queries are built in and it runs on the Pi
-We use our **own dashboard** because it fits the station exactly. Plant progress, condition level, a map, and “open locker” buttons sit on one page, and Grafana can’t do the control part well. It’s all our own code. 
+We use our **own dashboard** with Apache ECharts because it fits the station exactly. Plant progress, condition level, a map, and “open locker” buttons sit on one page, and Grafana can’t do the control part well. It’s all our own code. 
 
 **Everything runs in Pi**, we don't need another device, we can run it individually
 
@@ -17,4 +17,19 @@ Map library: decision for later, only if a map is needed
 
 Alert channel: decision for later
 
-how and if to use Edge AI: decision for later
+How and if to use Edge AI: decision for later
+
+**New Decisions 12 Nov**: 
+- Data (presses + periodic readings) goes over REST: POST /presses, POST /readings
+- MQTT only for station status, Pi health and commands (cmd/led, cmd/unlock)
+- FastAPI listens to MQTT; the web page only talks to FastAPI, never to the broker
+- FastAPI also serves the web page (frontend/)
+- Mosquitto runs in Docker (same compose.yaml as InfluxDB), port bound to 127.0.0.1
+- Device script = systemd (runs all the time); cron only for the Pi status script (every 5 min)
+- MQTT QoS 0 for status/health, QoS 1 for commands; station status retained, commands never retained
+- One InfluxDB bucket pollinator, retention "never" (keep all data for now)
+- Web page for operators AND partners, one shared login (password hashed in .env); action log = what + when
+- Rejected presses stored (result = accepted / cooldown / daily_cap) 
+- Latch locks itself again after 60 s; no "plant taken" detection in the MVP
+- Charts: default range last 24 h (picker 24 h / 7 d / 30 d); page refreshes every 10 s
+- station_id = deusto-ria-01
