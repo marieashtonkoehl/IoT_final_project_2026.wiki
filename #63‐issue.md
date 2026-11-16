@@ -4,9 +4,8 @@
 - servo
 - PIR
 - light
-- temperature & humidity
 - soil moisture
-- barometer
+- barometer (temperature, humidity and pressure)
 - SGP30 (TVOC + eCO2)
 
 UV sensor and sound sensor dropped; 
