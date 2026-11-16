@@ -9,5 +9,5 @@
 - barometer
 - SGP30 (TVOC + eCO2)
 
-UV sensor and sound sensor dropped
+UV sensor and sound sensor dropped; 
 SGP30 replaces the planned gas + air-quality sensors
