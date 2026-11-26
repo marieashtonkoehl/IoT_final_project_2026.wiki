@@ -36,3 +36,13 @@ How and if to use Edge AI: decision for later
 - Latch locks itself again after 60 s; no "plant taken" detection in the MVP
 - Charts: default range last 24 h (picker 24 h / 7 d / 30 d); page refreshes every 10 s
 - station_id = deusto-ria-01
+
+**New decisions 26/11 about #67 issue**
+Temperature & Humidity Sensor: Dropped from the hardware setup. We will exclusively use the BME280 barometer, as it already measures temperature and humidity and keeping both would be redundant.
+
+Offline Behaviour: If FastAPI or the broker is unreachable, the device script will save button presses locally in a small file (upgrading our current in-memory storage) and sync them later with their original timestamps, while the LED bar displays an error pattern.
+
+Feedback for Rejected Presses: The LED bar will blink briefly whenever a button press is blocked due to cooldown or daily cap limits, giving immediate visual feedback to visitors.
+
+Cooldown & Daily Cap Logic: Cooldowns and daily caps apply globally without user identification to prioritize visitor privacy over individual fairness. With a 5-minute cooldown, a group gets one shared press to experience together. Since operators can easily adjust these values via the web interface at any time, default starting values require no strict upfront commitment.
+
