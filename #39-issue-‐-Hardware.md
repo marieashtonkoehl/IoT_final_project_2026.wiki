@@ -1,9 +1,7 @@
 # Hardware
-
 Raspberry Pi 5 + Grove Base HAT (I2C address 0x08). GPIO is accessed with the Grove library / gpiozero (RPi.GPIO does not work on the Pi 5).
 
 # Sensors and actuators
-
 | Type | Component | Interface | Port / pin / address | Used for |
 |---|---|---|---|---|
 | Sensor | Large LED push button | Digital GPIO | D5 | Registers a sighting |
