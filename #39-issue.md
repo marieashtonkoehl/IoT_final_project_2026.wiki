@@ -1,5 +1,0 @@
-Hardware: 
-
-Setup: 
-
-API: 
