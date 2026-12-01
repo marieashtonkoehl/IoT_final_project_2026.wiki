@@ -1,4 +1,4 @@
-**Final sensor list**
+# **Final sensor list**
 - button
 - LED bar
 - servo
