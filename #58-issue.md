@@ -1,7 +1,7 @@
 docs/architecture.md 
 docs/data-model.md
 
-Link to decise tool (#58 issue)
+# Link to decise tool (#58 issue)
 
 Web framework for the API: we use **FastAPI **cause required OpenAPI docs are generated automatically, and it checks incoming JSON automatically. It can run background tasks in the same program and it's Pythons like the others sensors.
 
@@ -22,7 +22,7 @@ Alert channel: decision for later
 
 How and if to use Edge AI: decision for later
 
-**New Decisions 12 Nov**: 
+# **New Decisions 12 Nov**: 
 - Data (presses + periodic readings) goes over REST: POST /presses, POST /readings
 - MQTT only for station status, Pi health and commands (cmd/led, cmd/unlock)
 - FastAPI listens to MQTT; the web page only talks to FastAPI, never to the broker
@@ -37,7 +37,7 @@ How and if to use Edge AI: decision for later
 - Charts: default range last 24 h (picker 24 h / 7 d / 30 d); page refreshes every 10 s
 - station_id = deusto-ria-01
 
-**New decisions 26/11 about #67 issue**
+# **New decisions 26/11 about #67 issue**
 Temperature & Humidity Sensor: Dropped from the hardware setup. We will exclusively use the BME280 barometer, as it already measures temperature and humidity and keeping both would be redundant.
 
 Offline Behaviour: If FastAPI or the broker is unreachable, the device script will save button presses locally in a small file (upgrading our current in-memory storage) and sync them later with their original timestamps, while the LED bar displays an error pattern.
