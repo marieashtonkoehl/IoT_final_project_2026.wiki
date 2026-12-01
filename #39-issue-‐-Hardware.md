@@ -1,8 +1,8 @@
-#Hardware
+# Hardware
 
 Raspberry Pi 5 + Grove Base HAT (I2C address 0x08). GPIO is accessed with the Grove library / gpiozero (RPi.GPIO does not work on the Pi 5).
 
-## Sensors and actuators
+# Sensors and actuators
 
 | Type | Component | Interface | Port / pin / address | Used for |
 |---|---|---|---|---|
@@ -15,6 +15,6 @@ Raspberry Pi 5 + Grove Base HAT (I2C address 0x08). GPIO is accessed with the Gr
 | Actuator | LED bar | Digital | D18 | Progress towards the next plant |
 | Actuator | Servo latch | PWM | GPIO 12 | Unlocks the plant locker, locks again after 60 s |
 
-## Tests
+# Tests
 One small script per component in `device/tests/`. `test_combined.py` reads all sensors and drives all actuators in one loop (see `device/README.md`).
 
