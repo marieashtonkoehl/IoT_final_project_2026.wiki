@@ -7,6 +7,8 @@ FastAPI back end. Base URL: `http://<pi-hostname>.local:8000`. Full interactive 
 | POST | /presses | One button press with all readings. Returns result and progress |
 | POST | /readings | Timed sensor readings and passer-by count |
 
+Both only accept requests from the Pi itself (127.0.0.1); from any other computer they answer `403`.
+
 Example `POST /presses`:
 
     {
@@ -21,32 +23,23 @@ Example `POST /presses`:
 Response: `{ "result": "accepted", "count": 7, "presses_per_plant": 10 }`
 `result` is `accepted`, `cooldown` or `daily_cap`. A failed sensor sends `null`, not 0.
 
-# Used by the web page (login required, except /health)
-| Method | Path | Returns / does |
-|---|---|---|
-| GET | /health | Back end is running |
-| POST | /login, /logout | Shared login / logout |
-| GET | /status | Progress, last press, presses today, station and locker state |
-| GET | /conditions | Latest value of every sensor + good / fair / poor level |
-| GET | /presses/summary?group=day\|hour&from=&to= | Presses per day or hour, by result |
-| GET | /history/{field}?from=&to=&every= | Time series of one sensor field |
-| GET | /footfall?from=&to= | Passer-by counts |
-| GET | /rewards?from=&to= | Unlocks |
-| GET | /pi-status | CPU temperature, load, disk |
-| GET | /report | Averages, medians, trends |
-| GET / PUT | /settings | Cooldown, daily cap, presses per plant |
-| POST | /locker/unlock | Manual unlock |
+# Used by the web page
+| Method | Path | Login | Returns / does |
+|---|---|---|---|
+| GET | /health | no | Back end is running |
+| GET | /status | no | Progress, last press, presses today, station and locker state |
+| GET | /conditions | no | Latest value of every sensor + good / fair / poor level |
+| GET | /api/dashboard | no | Live readings, presses per day, conditions over time |
+| GET | /report | no | Averages, medians, weekly trend |
+| GET | /pi-status | no | CPU temperature, load, disk |
+| GET | /air-quality | no | Outdoor air quality near Deusto (Open Data Euskadi) |
+| GET | /weather | no | Outdoor weather (Open-Meteo) |
+| POST | /login, /logout | – | Shared login / logout |
+| GET | /session | – | Am I logged in? |
+| GET / PUT | /settings | yes | Cooldown, daily cap, presses per plant |
+| POST | /locker/unlock | yes | Manual unlock |
+| GET | /operator-actions | yes | Latest operator actions (settings changes, manual unlocks) |
 
-`from` / `to` are ISO 8601 UTC timestamps. Paths may still change: `/docs` is the reference.
+Read-only endpoints are open in the MVP: they only return sensor values and counts, no personal data. Everything that changes the station needs the login.
 
-# MQTT (local Mosquitto, port 1883 on 127.0.0.1)
-Presses and readings use REST. MQTT carries only status and commands.
-
-| Topic | From → to | Content | QoS | Retained |
-|---|---|---|---|---|
-| pollinator/<station_id>/status | device → back end | Online state, locker (also the last will) | 0 | yes |
-| pollinator/<station_id>/pi_health | Pi status script → back end | CPU temp, load, disk | 0 | no |
-| pollinator/<station_id>/cmd/led | back end → device | Set LED bar level | 1 | no |
-| pollinator/<station_id>/cmd/unlock | back end → device | Unlock the locker | 1 | no |
-
-Example `cmd/led`: `{ "command_id": "c-3f2b...", "timestamp": "2026-11-20T11:42:06Z", "level": 7, "max": 10 }`
+Full reference with all fields: `/docs` on the Pi, or [docs/openapi.json](https://github.com/marieashtonkoehl/IoT_final_project_2026/blob/main/docs/openapi.json) in the repo.
