@@ -16,11 +16,11 @@ Second protocol: we use **MQTT** because it adds publish/subscribe to HTTP’s r
 
 Auto-start: we use **systemd** because it runs continuously; it's good for auto-start. We also use **crontab** cause we need something that runs only at some points, randomly, when we decide the specific time
 
-Map library: decision for later, only if a map is needed
+Map library: **Leaflet** with OpenStreetMap tiles, shipped in the repo (no CDN) (#46)
 
-Alert channel: decision for later
+Alert channel: **ntfy** push notifications to the operator's phone (#42)
 
-How and if to use Edge AI: decision for later
+Edge AI: **not in the MVP** (#48 closed as not planned)
 
 # **New Decisions 12 Nov**: 
 - Data (presses + periodic readings) goes over REST: POST /presses, POST /readings
