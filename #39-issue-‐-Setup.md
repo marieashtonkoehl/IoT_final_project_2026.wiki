@@ -13,6 +13,7 @@ The device script imports the system-installed Grove library, so create the venv
     python3 -m venv --system-site-packages .venv
     source .venv/bin/activate
     pip install -r device/requirements.txt
+    pip install -r backend/requirements.txt
 
 ## 3. Secrets and settings
     cp .env.example .env
@@ -21,6 +22,7 @@ The device script imports the system-installed Grove library, so create the venv
 Fill in at least: `DB_TOKEN` and `DB_ADMIN_PASSWORD` (generate with `openssl rand -hex 32`), `OPERATOR_USERNAME`, `OPERATOR_PASSWORD_HASH`. 
 The other values have start values in `.env.example` (cooldown, daily cap, presses per plant, sensor read intervals, `NIGHT_LIGHT_PCT`).
 `.env` is in `.gitignore`. Never commit it: the repository is public.
+Optional: `ALERT_TARGET` and `ALERT_TOKEN` for push alerts to the operator's phone (ntfy). Leave empty to turn alerts off.
 
 ## 4. Database and broker (Docker)
     ln -s ../.env deploy/.env
