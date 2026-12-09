@@ -2,7 +2,7 @@
 - button
 - LED bar
 - servo
-- PIR
+- ultrasonic distance sensor (replaced the PIR in #75: the PIR reported motion almost all the time)
 - light
 - soil moisture
 - barometer (temperature, humidity and pressure)
